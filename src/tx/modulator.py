@@ -18,17 +18,25 @@ def bit_to_tone(bit: int) -> np.ndarray:
     Usar np.sin(2*pi*f*t) con t = np.arange(SAMPLES_PER_SYMBOL) / SAMPLE_RATE,
     multiplicado por AMPLITUDE.
     """
-    raise NotImplementedError
+    if bit not in (0, 1):
+        raise ValueError(f"bit debe ser 0 o 1, llegó: {bit}")
+
+    freq = F_MARK if bit == 1 else F_SPACE
+    t = np.arange(SAMPLES_PER_SYMBOL) / SAMPLE_RATE
+    return AMPLITUDE * np.sin(2 * np.pi * freq * t)
 
 
 def bits_to_signal(bits: list[int]) -> np.ndarray:
     """Concatena el tono de cada bit en una sola señal de audio (sin gaps)."""
-    raise NotImplementedError
+    if len(bits) == 0:
+        return np.array([], dtype=np.float64)
+    return np.concatenate([bit_to_tone(bit) for bit in bits])
 
 
 def add_guard_silence(signal: np.ndarray) -> np.ndarray:
     """Agrega GUARD_SILENCE segundos de silencio (ceros) antes y después."""
-    raise NotImplementedError
+    guard = np.zeros(int(GUARD_SILENCE * SAMPLE_RATE))
+    return np.concatenate([guard, signal, guard])
 
 
 def save_wav(signal: np.ndarray, path: str) -> None:
@@ -37,9 +45,24 @@ def save_wav(signal: np.ndarray, path: str) -> None:
     Útil para probar TX->archivo->RX sin pasar por parlante/micrófono real
     (ver checklist en docs/PROTOCOL.md sección 8).
     """
-    raise NotImplementedError
+    from scipy.io import wavfile
+
+    if signal.size == 0:
+        raise ValueError("No se puede guardar una señal vacía")
+
+    # float32 es suficiente resolución para audio y es lo que espera
+    # capture.load_wav (que normaliza según dtype al leer).
+    clipped = np.clip(signal, -1.0, 1.0).astype(np.float32)
+    wavfile.write(path, SAMPLE_RATE, clipped)
 
 
 def play_signal(signal: np.ndarray) -> None:
     """Reproduce la señal por el parlante (usar sounddevice.play + .wait())."""
-    raise NotImplementedError
+    import sounddevice as sd
+
+    if signal.size == 0:
+        raise ValueError("No se puede reproducir una señal vacía")
+
+    clipped = np.clip(signal, -1.0, 1.0).astype(np.float32)
+    sd.play(clipped, samplerate=SAMPLE_RATE)
+    sd.wait()
