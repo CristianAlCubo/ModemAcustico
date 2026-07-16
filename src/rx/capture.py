@@ -1,7 +1,6 @@
 """
-Persona B: captura de audio desde el micrófono.
+Captura de audio desde el micrófono.
 
-Ver docs/PROTOCOL.md sección 5.
 """
 import numpy as np
 import sounddevice as sd

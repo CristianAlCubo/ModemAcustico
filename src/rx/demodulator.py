@@ -1,7 +1,5 @@
 """
-Persona B: demodulación — señal de audio -> bits.
-
-Ver docs/PROTOCOL.md secciones 4 y 5.
+Demodulación — señal de audio -> bits.
 """
 import math
 

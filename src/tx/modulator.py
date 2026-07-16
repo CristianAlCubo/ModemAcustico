@@ -1,7 +1,5 @@
 """
-Persona A: modulador BFSK — bits -> señal de audio (numpy array).
-
-Ver docs/PROTOCOL.md secciones 1 y 4.
+Modulador BFSK — bits -> señal de audio (numpy array).
 """
 import numpy as np
 

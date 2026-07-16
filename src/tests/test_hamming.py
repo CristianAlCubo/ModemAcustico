@@ -1,9 +1,5 @@
 """
-Tests base para Hamming(7,4). Corran esto seguido mientras implementan:
-    pytest src/tests/test_hamming.py -v
-
-Si estos tests pasan, A y B están de acuerdo en el formato del bloque
-de 7 bits — eso es lo más importante de verificar ANTES de integrar TX y RX.
+Tests base para Hamming(7,4)
 """
 import pytest
 

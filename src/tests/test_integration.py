@@ -1,9 +1,6 @@
 """
 Test de integración: TX -> señal -> RX, sin pasar por audio real
-(simulación pura en memoria). Es el primer test que debe pasar antes
-de probar con parlante/micrófono de verdad.
-
-Correr con: pytest src/tests/test_integration.py -v
+(simulación pura en memoria).
 """
 import pytest
 

@@ -1,5 +1,5 @@
 """
-Arnés de pruebas SINTÉTICAS para el lado RX (Persona B), independiente de
+Arnés de pruebas SINTÉTICAS para el lado RX, independiente de
 que src/tx/ esté implementado.
 
 IMPORTANTE: las funciones _mirror_* de este archivo son una réplica local

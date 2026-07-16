@@ -1,6 +1,4 @@
 """
-Persona A: punto de entrada para transmitir un mensaje.
-
 Uso:
     python -m src.tx.transmit "HOLA MUNDO"                  # reproduce por parlante
     python -m src.tx.transmit "HOLA MUNDO" --wav out.wav    # guarda en .wav (sin hardware)

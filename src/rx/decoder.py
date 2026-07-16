@@ -1,7 +1,5 @@
 """
-Persona B: decodificación — bits -> Hamming corregido -> texto.
-
-Ver docs/PROTOCOL.md sección 3.
+Decodificación — bits -> Hamming corregido -> texto.
 """
 
 

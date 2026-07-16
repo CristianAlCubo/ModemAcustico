@@ -1,7 +1,6 @@
 """
-Persona A: codificador de texto -> bits de trama (preámbulo + longitud + payload).
+Codificador de texto -> bits de trama (preámbulo + longitud + payload).
 
-Ver docs/PROTOCOL.md secciones 2 y 3 para la especificación exacta.
 Correr tests con: pytest src/tests/test_hamming.py src/tests/test_integration.py -v
 """
 from src.common.params import BARKER_13, MAX_PAYLOAD_BYTES

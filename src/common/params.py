@@ -1,8 +1,5 @@
 """
 Parámetros compartidos del protocolo acústico.
-
-IMPORTANTE: Estos valores son la implementación literal de docs/PROTOCOL.md
-sección 1. NO los cambien sin actualizar ese documento y avisar al otro.
 """
 
 # --- Audio / muestreo ---

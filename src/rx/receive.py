@@ -1,5 +1,5 @@
 """
-Persona B: punto de entrada para recibir un mensaje.
+Punto de entrada para recibir un mensaje.
 
 Uso:
     python -m src.rx.receive                  # graba en vivo del micrófono
