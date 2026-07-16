@@ -56,23 +56,21 @@ def generate_barker_signal() -> np.ndarray:
 
 
 def detect_preamble(signal: np.ndarray) -> int:
-    """Encuentra el índice de muestra donde TERMINA el preámbulo
-    (es decir, donde empieza el primer símbolo de datos).
-
-    Usar np.correlate(signal, barker_signal, mode='valid') y buscar el
-    pico. Devolver -1 si no se encuentra un pico suficientemente claro
-    (definan un umbral relativo al máximo posible de correlación).
-    """
     barker_signal = generate_barker_signal()
     if len(signal) < len(barker_signal):
         return -1
 
     correlation = np.correlate(signal, barker_signal, mode="valid")
-    peak_idx = int(np.argmax(correlation))
-    peak_value = correlation[peak_idx]
 
-    theoretical_max = np.sum(barker_signal ** 2)
-    if peak_value < PREAMBLE_THRESHOLD_RATIO * theoretical_max:
+    barker_energy = np.sum(barker_signal ** 2)
+    window_energy = np.convolve(signal ** 2, np.ones(len(barker_signal)), mode="valid")
+    denom = np.sqrt(barker_energy * window_energy) + 1e-12
+    normalized_corr = correlation / denom  # queda en [-1, 1] aprox.
+
+    peak_idx = int(np.argmax(normalized_corr))
+    peak_value = normalized_corr[peak_idx]
+
+    if peak_value < PREAMBLE_THRESHOLD_RATIO:
         return -1
 
     return peak_idx + len(barker_signal)
